@@ -7,6 +7,7 @@ load_dotenv()
 class Config(BaseSettings):
     CHAT_MODEL: str = "gpt-4o-mini"
     OPENAI_API_KEY: str
+    TAVILY_API_KEY: str
 
 
 settings = Config()
