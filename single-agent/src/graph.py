@@ -1,3 +1,4 @@
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from .nodes import agent_node
@@ -12,6 +13,7 @@ def create_graph():
     graph.add_edge(START, "agent")
     graph.add_edge("agent", END)
 
-    compiled_graph = graph.compile()
+    checkpointer = InMemorySaver()
+    compiled_graph = graph.compile(checkpointer=checkpointer)
 
     return compiled_graph
